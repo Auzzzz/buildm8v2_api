@@ -1,0 +1,47 @@
+{
+  "name": "gymm8-api",
+  "version": "1.0.0",
+  "main": "index.js",
+  "prisma": {
+    "schema": "./prisma/schema/"
+  },
+  "scripts": {
+    "dev": "nodemon src/index.ts --env-file .env",
+    "build": "tsc",
+    "prod": "node dist/index.js",
+    "start": "npx tsx src/index.ts",
+    "migrate:dev": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
+    "migrate:status": "prisma migrate status",
+    "generate": "prisma generate",
+    "test": "vitest"
+  },
+  "keywords": [],
+  "author": "Auzzzz",
+  "license": "ISC",
+  "description": "Express JS API for GymM8_API NextJS Website",
+  "dependencies": {
+    "@fusionauth/typescript-client": "^1.60.0",
+    "@prisma/client": "^6.5.0",
+    "@types/body-parser": "^1.19.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "jwt-decode": "^4.0.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.13.10",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
+    "nodemon": "^3.1.9",
+    "prisma": "^6.16.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.2"
+  }
+}
