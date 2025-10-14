@@ -1,5 +1,5 @@
 {
-  "name": "gymm8-api",
+  "name": "buildM8-api",
   "version": "1.0.0",
   "main": "index.js",
   "prisma": {
@@ -14,12 +14,13 @@
     "migrate:deploy": "prisma migrate deploy",
     "migrate:status": "prisma migrate status",
     "generate": "prisma generate",
+    "seed": "npx tsx prisma/seed.ts",
     "test": "vitest"
   },
   "keywords": [],
   "author": "Auzzzz",
   "license": "ISC",
-  "description": "Express JS API for GymM8_API NextJS Website",
+  "description": "Express JS API for BuildM8_API NextJS Website",
   "dependencies": {
     "@fusionauth/typescript-client": "^1.60.0",
     "@prisma/client": "^6.5.0",

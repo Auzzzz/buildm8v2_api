@@ -59,7 +59,7 @@ app.use(express.text({ type: "text/html" }));
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs, {
     explorer: true,
     customCss: '.swagger-ui .topbar { display: none }',
-    customSiteTitle: 'GymM8 API Documentation'
+    customSiteTitle: 'BuildM8 API Documentation'
 }));
 
 app.use(routes)

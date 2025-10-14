@@ -5,12 +5,12 @@ const options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'GymM8 API',
+      title: 'BuildM8 API',
       version: '1.0.0',
-      description: 'Express JS API for GymM8 - A comprehensive gym and workout management system',
+      description: 'Express JS API for BuildM8 - A comprehensive Build and workout management system',
       contact: {
-        name: 'GymM8 Team',
-        email: 'support@gymm8.com',
+        name: 'BuildM8 Team',
+        email: 'support@Buildm8.com',
       },
     },
     servers: [
@@ -19,7 +19,7 @@ const options = {
         description: 'Development server',
       },
       {
-        url: 'https://api.gymm8.com',
+        url: 'https://api.Buildm8.com',
         description: 'Production server',
       },
     ],

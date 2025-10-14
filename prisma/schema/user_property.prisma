@@ -1,0 +1,48 @@
+
+
+
+model user_property{
+    user_property_id        String                  @id @default(uuid())
+    user_id                 String
+    property_address        String?
+    property_suburb         String
+    property_state          String
+    property_postcode       String
+    property_type           user_property_type_enum
+    property_nickname    String?
+    property_is_primary     Boolean                 @default(false)
+    property_enum           user_property_enum      @default(PRIMARY)
+    property_created_at     DateTime                @default(now())
+    property_updated_at     DateTime                @updatedAt
+
+    user user @relation(fields: [user_id], references: [user_fusionID], onDelete: Cascade)
+    user_workorders user_workorder[]
+    
+
+    @@index([user_id, property_is_primary])
+    @@index([property_state, property_suburb])
+    @@index([property_postcode])
+}
+
+
+enum user_property_enum {
+     PRIMARY
+     SECONDARY
+ }
+
+enum user_property_type_enum {
+    House
+    Apartment
+    Unit
+    Townhouse
+    Villa
+    Duplex
+    Penthouse
+    Studio
+    Farm
+    Warehouse
+    Commercial
+    Industrial
+    Store
+    Other
+}

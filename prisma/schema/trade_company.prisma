@@ -1,0 +1,110 @@
+model trade_company {
+    company_id                      String                    @unique @default(uuid())
+    company_created_at              DateTime                  @default(now())
+    company_ownerID                 String
+    company_fusion_applicationID    String                    @unique
+
+    trade_company_documents trade_company_documents[]
+	trade_company_info trade_company_info[]
+	trade_company_authorised_representative trade_company_authorised_representative[]
+	trade_company_portfolio trade_company_portfolio[]
+	trade_company_tags trade_company_tags[]
+	workorder_bids workorder_bids[]
+
+    @@id([company_id, company_fusion_applicationID])
+    @@index([company_ownerID, company_id])
+}
+
+model trade_company_documents {
+    document_id            String                      @unique @default(uuid())
+    document_companyID     String
+    document_type          trade_company_document_type_enum
+    document_is_public     Boolean                     @default(false)
+    document_is_restricted Boolean                     @default(false)
+    document_expiry        DateTime
+    document_created_at    DateTime                    @default(now())
+    document_status        Int                         @default(0)
+    document_approved_date DateTime
+    document_approved_by   String
+    document_url           String
+    document_filename      String
+    document_metadata      Json
+    document_notes         String?
+
+    trade_company trade_company @relation(fields: [document_companyID], references: [company_fusion_applicationID], onDelete: NoAction, onUpdate: NoAction)
+
+    @@id([document_id, document_companyID])
+}
+
+model trade_company_info {
+	company_info_id 		  String     @unique @default(uuid())
+	company_info_companyID  String
+	company_info_abn	   String @unique
+	company_info_entity_name	   String
+	company_info_trading_name	   String
+	company_info_address	   String
+	company_info_suburb	   String
+	company_info_state	   String
+	company_info_postcode	   String
+	company_info_public_phone	   String
+	company_info_website	   String?
+	company_info_email	   String?
+	company_info_created_at  DateTime   @default(now())
+	company_info_updated_at  DateTime   @updatedAt
+	company_info_socials Json?
+	company_trading_distance_km Int?
+	company_trading_distance_from_postcode Int?
+
+	trade_company trade_company @relation(fields: [company_info_companyID], references: [company_fusion_applicationID], onDelete: NoAction, onUpdate: NoAction)
+
+	@@index([company_info_state, company_info_suburb])
+	@@index([company_info_postcode])
+	@@index([company_info_entity_name])
+}
+
+model trade_company_authorised_representative {
+	representative_fusionID            String                      @unique @default(uuid())
+	representative_companyID     String
+	representative_first_name    String
+	representative_last_name     String
+	representative_email         String
+	representative_phone         String?
+	representative_position      String
+	representative_created_at    DateTime                    @default(now())
+	representative_updated_at    DateTime                    @updatedAt
+	representative_is_primary    Boolean                     @default(false)
+	representative_notes         String?
+
+	trade_company trade_company @relation(fields: [representative_companyID], references: [company_fusion_applicationID], onDelete: NoAction, onUpdate: NoAction)
+
+	@@id([representative_fusionID, representative_companyID])
+	@@index([representative_is_primary])
+	@@index([representative_email])
+}
+
+
+model trade_company_portfolio {
+	portfolio_id            String                      @unique @default(uuid())
+	portfolio_companyID     String
+	portfolio_title         String
+	portfolio_description   String
+	portfolio_url           String?					//a website
+	portfolio_json		   Json?                   // stuctured data for images, descriptions etc.
+	portfolio_metadata      Json
+	portfolio_created_at    DateTime                    @default(now())
+	portfolio_updated_at    DateTime                    @updatedAt
+
+	trade_company trade_company @relation(fields: [portfolio_companyID], references: [company_fusion_applicationID], onDelete: NoAction, onUpdate: NoAction)
+
+	@@id([portfolio_id, portfolio_companyID])
+}
+
+// Still needs to be added to
+enum trade_company_document_type_enum {
+    ABN
+    ACN
+    BUSINESS_LICENSE
+    INSURANCE_CERTIFICATE
+    OTHER
+}
+

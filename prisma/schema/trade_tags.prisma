@@ -1,0 +1,60 @@
+// Tag system for company trades and specializations
+model trade_tag_category {
+    tag_category_id          String                    @id @default(uuid())
+    tag_category_name        String                    @unique // e.g., "Plumbing", "Electrical", "Construction"
+    tag_category_description String?
+    tag_category_color       String?                   // Hex color for UI
+    tag_category_icon        String?                   // Icon identifier
+    tag_category_is_active   Boolean                   @default(true)
+    tag_category_sort_order  Int                       @default(0)
+    tag_category_created_at  DateTime                  @default(now())
+    tag_category_updated_at  DateTime                  @updatedAt
+
+    trade_tags trade_tag[]
+    company_tags trade_company_tags[]
+
+    @@index([tag_category_is_active, tag_category_sort_order])
+    @@index([tag_category_name])
+}
+
+model trade_tag {
+    tag_id              String                    @id @default(uuid())
+    tag_category_id     String
+    tag_name            String                    // e.g., "Commercial", "Residential", "Emergency", "Inspections"
+    tag_description     String?
+    tag_is_primary      Boolean                   @default(false) // Primary trade vs specialization
+    tag_is_active       Boolean                   @default(true)
+    tag_sort_order      Int                       @default(0)
+    tag_created_at      DateTime                  @default(now())
+    tag_updated_at      DateTime                  @updatedAt
+
+    tag_category trade_tag_category @relation(fields: [tag_category_id], references: [tag_category_id], onDelete: Cascade)
+    company_tags trade_company_tags[]
+
+    @@unique([tag_category_id, tag_name])
+    @@index([tag_category_id, tag_is_primary])
+    @@index([tag_is_active, tag_sort_order])
+    @@index([tag_name])
+}
+
+model trade_company_tags {
+    company_tag_id          String                    @id @default(uuid())
+    company_id              String
+    tag_category_id         String
+    tag_id                  String
+    company_tag_is_primary  Boolean                   @default(false) // Is this the company's main trade?
+    company_tag_experience_years Int?                 // Years of experience in this area
+    company_tag_certification String?                 // Relevant certifications
+    company_tag_notes       String?                   // Additional notes about this specialization
+    company_tag_created_at  DateTime                  @default(now())
+    company_tag_updated_at  DateTime                  @updatedAt
+
+    trade_company trade_company @relation(fields: [company_id], references: [company_fusion_applicationID], onDelete: Cascade)
+    tag_category trade_tag_category @relation(fields: [tag_category_id], references: [tag_category_id], onDelete: Cascade)
+    trade_tag trade_tag @relation(fields: [tag_id], references: [tag_id], onDelete: Cascade)
+
+    @@unique([company_id, tag_id])
+    @@index([company_id, company_tag_is_primary])
+    @@index([tag_category_id])
+    @@index([company_tag_is_primary])
+}

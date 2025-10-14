@@ -1,0 +1,54 @@
+model user_workorder {
+    user_workorder_id       String                  @id @default(uuid())
+    user_id                 String
+    property_id             String
+    workorder_id            String
+    workorder_title         String
+    workorder_description   String?
+    workorder_status        workorder_status_enum   @default(PENDING)
+    workorder_priority      Int                     // 0 = Low, 1 = Medium, 5 = Urgent
+    workorder_due_date      DateTime?
+    workorder_created_at    DateTime                @default(now())
+    workorder_updated_at    DateTime                @updatedAt
+    workorder_images        Json?
+
+    user user @relation(fields: [user_id], references: [user_fusionID], onDelete: Cascade)
+    user_property user_property @relation(fields: [property_id], references: [user_property_id], onDelete: Cascade)
+    workorder_bids workorder_bids[]
+}
+
+model workorder_bids {
+    bid_id              String      @id @default(uuid())
+    workorder_id       String
+    company_id         String
+    bid_amount         Float
+    bid_description    String?
+    bid_status         String     
+    bid_created_at     DateTime    @default(now())
+    bid_updated_at     DateTime    @updatedAt
+
+    user_workorder user_workorder @relation(fields: [workorder_id], references: [user_workorder_id], onDelete: Cascade)
+    trade_company trade_company @relation(fields: [company_id], references: [company_fusion_applicationID], onDelete: Cascade)
+
+    @@unique([workorder_id, company_id])
+    @@index([bid_status])
+}
+
+
+
+enum workorder_status_enum {
+    PENDING
+    ON_HOLD
+    BID
+    IN_PROGRESS
+    COMPLETED
+    CANCELLED
+}
+
+enum bid_status_enum {
+    OPEN
+    PENDING
+    ACCEPTED
+    REJECTED
+    WITHDRAWN
+}

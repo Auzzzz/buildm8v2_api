@@ -1,0 +1,10 @@
+model user {
+    user_id            String          @id @default(uuid())
+    user_fusionID     String          @unique
+
+    user_properties  user_property[]
+    user_workorders  user_workorder[]
+}
+
+
+
