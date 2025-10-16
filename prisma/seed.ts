@@ -5,6 +5,52 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Starting seed...');
 
+  // Create Users first
+  const user1 = await prisma.user.upsert({
+    where: { user_fusionID: 'af79a0bc-64c5-4830-912b-56f8c91b05de' },
+    update: {},
+    create: {
+      user_fusionID: 'af79a0bc-64c5-4830-912b-56f8c91b05de',
+    },
+  });
+
+  const user2 = await prisma.user.upsert({
+    where: { user_fusionID: '8f046431-d740-4cce-afb5-338dafacc00b' },
+    update: {},
+    create: {
+      user_fusionID: '8f046431-d740-4cce-afb5-338dafacc00b',
+    },
+  });
+
+  // Create User Properties
+  const property1 = await prisma.user_property.create({
+    data: {
+      user_id: user1.user_fusionID,
+      property_address: '123 Collins Street',
+      property_suburb: 'Melbourne',
+      property_state: 'VIC',
+      property_postcode: '3000',
+      property_type: 'House',
+      property_nickname: 'Main House',
+      property_is_primary: true,
+      property_enum: 'PRIMARY',
+    },
+  });
+
+  const property2 = await prisma.user_property.create({
+    data: {
+      user_id: user2.user_fusionID,
+      property_address: '456 George Street',
+      property_suburb: 'Sydney',
+      property_state: 'NSW',
+      property_postcode: '2000',
+      property_type: 'Apartment',
+      property_nickname: 'City Apartment',
+      property_is_primary: true,
+      property_enum: 'PRIMARY',
+    },
+  });
+
   // Create Tag Categories
   const plumbingCategory = await prisma.trade_tag_category.upsert({
     where: { tag_category_name: 'Plumbing' },
@@ -326,8 +372,72 @@ async function main() {
     },
   });
 
+  // Create User Work Orders
+  const workorder1 = await prisma.user_workorder.create({
+    data: {
+      user_id: user1.user_fusionID,
+      property_id: property1.user_property_id,
+      workorder_id: 'WO-2024-001',
+      workorder_title: 'Kitchen Sink Leak Repair',
+      workorder_description: 'Kitchen sink has been leaking under the cabinet for the past week. Water damage is starting to show on the cabinet floor.',
+      workorder_status: 'BID',
+      workorder_priority: 3,
+      workorder_due_date: new Date('2024-11-01'),
+      workorder_images: {
+        images: [
+          'https://images.example.com/workorder1/leak1.jpg',
+          'https://images.example.com/workorder1/damage.jpg'
+        ],
+        notes: 'Images show leak location and water damage'
+      },
+    },
+  });
+
+  const workorder2 = await prisma.user_workorder.create({
+    data: {
+      user_id: user2.user_fusionID,
+      property_id: property2.user_property_id,
+      workorder_id: 'WO-2024-002',
+      workorder_title: 'Power Outlet Installation',
+      workorder_description: 'Need 3 additional power outlets installed in the living room for entertainment system setup.',
+      workorder_status: 'PENDING',
+      workorder_priority: 1,
+      workorder_due_date: new Date('2024-10-25'),
+      workorder_images: {
+        images: [
+          'https://images.example.com/workorder2/room.jpg',
+          'https://images.example.com/workorder2/layout.jpg'
+        ],
+        notes: 'Room layout and desired outlet locations'
+      },
+    },
+  });
+
+  // Create Work Order Bids
+  await prisma.workorder_bids.create({
+    data: {
+      workorder_id: workorder1.user_workorder_id,
+      company_id: company1.company_fusion_applicationID,
+      bid_amount: 350.00,
+      bid_description: 'Replace kitchen sink drain assembly and repair cabinet water damage. Includes parts and 2-year warranty.',
+      bid_status: 'PENDING',
+    },
+  });
+
+  await prisma.workorder_bids.create({
+    data: {
+      workorder_id: workorder2.user_workorder_id,
+      company_id: company2.company_fusion_applicationID,
+      bid_amount: 850.00,
+      bid_description: 'Install 3x GPO outlets with USB charging capabilities. Includes cable runs and wall patching. All work to AS/NZS 3000 standards.',
+      bid_status: 'OPEN',
+    },
+  });
+
   console.log('✅ Seed completed successfully!');
+  console.log(`Created users: ${user1.user_fusionID}, ${user2.user_fusionID}`);
   console.log(`Created companies: ${company1.company_fusion_applicationID}, ${company2.company_fusion_applicationID}`);
+  console.log(`Created work orders: ${workorder1.workorder_id}, ${workorder2.workorder_id}`);
 }
 
 main()
