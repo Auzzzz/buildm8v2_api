@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, user_property } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
@@ -25,17 +25,16 @@ async function main() {
   // Create User Properties
   const property1 = await prisma.user_property.create({
     data: {
-      user_id: user1.user_fusionID,
-      property_address: '123 Collins Street',
-      property_suburb: 'Melbourne',
-      property_state: 'VIC',
-      property_postcode: '3000',
-      property_type: 'House',
-      property_nickname: 'Main House',
-      property_is_primary: true,
-      // TODO: Add property_use field when Prisma client is regenerated
-      // property_use: 'OwnerOccupied',
-    },
+		user_id: user1.user_fusionID,
+		property_address: '123 Collins Street',
+		property_suburb: 'Melbourne',
+		property_state: 'VIC',
+		property_postcode: '3000',
+		property_type: 'House',
+		property_nickname: 'Main House',
+		property_is_primary: true,
+		property_use: 'OwnerOccupied',
+	} as unknown as user_property,
   });
 
   const property2 = await prisma.user_property.create({
@@ -48,9 +47,8 @@ async function main() {
       property_type: 'Apartment',
       property_nickname: 'City Apartment',
       property_is_primary: true,
-      // TODO: Add property_use field when Prisma client is regenerated
-      // property_use: 'OwnerOccupied',
-    },
+      property_use: 'OwnerOccupied',
+	} as unknown as user_property,
   });
 
   // Create Tag Categories
