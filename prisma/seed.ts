@@ -33,7 +33,8 @@ async function main() {
       property_type: 'House',
       property_nickname: 'Main House',
       property_is_primary: true,
-      property_enum: 'PRIMARY',
+      // TODO: Add property_use field when Prisma client is regenerated
+      // property_use: 'OwnerOccupied',
     },
   });
 
@@ -47,7 +48,8 @@ async function main() {
       property_type: 'Apartment',
       property_nickname: 'City Apartment',
       property_is_primary: true,
-      property_enum: 'PRIMARY',
+      // TODO: Add property_use field when Prisma client is regenerated
+      // property_use: 'OwnerOccupied',
     },
   });
 

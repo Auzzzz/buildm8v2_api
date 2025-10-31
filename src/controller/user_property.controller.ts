@@ -20,8 +20,8 @@ const addPropertySchema = z.object({
   property_nickname: z.string().optional(),
   property_use: z.enum([
     "Commercial", "Industrial", "Agricultural", "MixedUse", "Other",
-    "OwnerOccupied", "RentalProperty", "HolidayHome"
-  ]),
+    "OwnerOccupied", "Rental", "Holiday"
+  ]).default("OwnerOccupied"), // Set default value
   property_is_primary: z.boolean().optional().default(false),
   user_id: z.string().uuid().optional() // For now, allow user_id in body until JWT is working
 });
@@ -86,19 +86,20 @@ async function addUserProperty(req: Request, res: Response, next: NextFunction) 
     }
 
     // Create the new property
+    const createData: any = {
+      user_id: userId,
+      property_address: validatedData.property_address,
+      property_suburb: validatedData.property_suburb,
+      property_state: validatedData.property_state,
+      property_postcode: validatedData.property_postcode,
+      property_type: validatedData.property_type,
+      property_nickname: validatedData.property_nickname,
+      property_is_primary: shouldBePrimary,
+      property_use: validatedData.property_use || 'OwnerOccupied' // Provide default value
+    };
+
     const newProperty = await prisma.user_property.create({
-      data: {
-        user_id: userId,
-        property_address: validatedData.property_address,
-        property_suburb: validatedData.property_suburb,
-        property_state: validatedData.property_state,
-        property_postcode: validatedData.property_postcode,
-        property_type: validatedData.property_type,
-        property_nickname: validatedData.property_nickname,
-        // TODO: Add property_use field when schema is updated
-        // property_use: validatedData.property_use,
-        property_is_primary: shouldBePrimary
-      }
+      data: createData
     });
 
     res.status(201).json({
