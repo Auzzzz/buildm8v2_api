@@ -1,5 +1,5 @@
 
-
+//TODO: make ENUMs values useful / create a lookup table for these values, currently in as static only default values used.
 
 model user_property{
     user_property_id        String                  @id @default(uuid())
@@ -11,7 +11,7 @@ model user_property{
     property_type           user_property_type_enum
     property_nickname    String?
     property_is_primary     Boolean                 @default(false)
-    property_enum           user_property_enum      @default(PRIMARY)
+    property_use            property_use_enum
     property_created_at     DateTime                @default(now())
     property_updated_at     DateTime                @updatedAt
 
@@ -23,12 +23,17 @@ model user_property{
     @@index([property_state, property_suburb])
     @@index([property_postcode])
 }
+enum property_use_enum {
 
-
-enum user_property_enum {
-     PRIMARY
-     SECONDARY
- }
+    Commercial
+    Industrial
+    Agricultural
+    MixedUse
+    Other
+	OwnerOccupied
+	Rental
+	Holiday
+}
 
 enum user_property_type_enum {
     House

@@ -1,0 +1,27 @@
+meta {
+  name: create new user property
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}user/properties
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "property_nickname": "Test Prop", 
+    "property_address": "1234 Test St", 
+    "property_suburb": "Melbourne", 
+    "property_state": "VIC", 
+    "property_postcode": "3001", 
+    "property_type": "House", 
+    "property_use": "Owner Occupied"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { PrismaClient } from "@prisma/client";
+// import JWTService from "../services/JWT";
 const { Fusionclient } = require("../services/fusionAuth")
 
 const prisma = new PrismaClient();
@@ -26,28 +27,42 @@ function fusionValidateToken(req: Request, res: Response, next: NextFunction) {
       })
 }
 
-async function exerciseTest(req: Request, res: Response, next: NextFunction) {
-    try {
+// async function exerciseTest(req: Request, res: Response, next: NextFunction) {
+//     try {
 
-        await prisma.exercises.findMany().then((response: any) => {
-            console.log(response);
-            return res.status(200).send(response);
-        }).catch((err: any) => {
-            console.log(err);
-            return res.status(500).send({ msg: "Error getting exercises", error: err });
-        });
+//         await prisma.exercises.findMany().then((response: any) => {
+//             console.log(response);
+//             return res.status(200).send(response);
+//         }).catch((err: any) => {
+//             console.log(err);
+//             return res.status(500).send({ msg: "Error getting exercises", error: err });
+//         });
 
-    } catch (error) {
-        console.error(error);
-        return res
-            .status(500)
-            .send({ msg: "Error creating exercise", error: error });
-    }
-}
+//     } catch (error) {
+//         console.error(error);
+//         return res
+//             .status(500)
+//             .send({ msg: "Error creating exercise", error: error });
+//     }
+// }
 
 function webhook(req: Request, res: Response, next: NextFunction) {
     console.log("Temp endpoint hit");
             return res.status(200).send({ msg: "Hi" });
 }
 
-export default {helloWorld, fusionTest, fusionValidateToken, exerciseTest, webhook}
+
+
+function getme(req: Request, res: Response, next: NextFunction) {
+    console.log("Getme endpoint hit");
+
+    // const user = JWTService.getUserFromRequest(req);
+
+    // if (!user) {
+    //     return res.status(401).send({ msg: "Not authenticated" });
+    // }
+
+    // return res.status(200).send({ msg: "You are authenticated", userId: user.userId, user: user.user });
+    return res.status(200).send({ msg: "Hi" });
+}
+export default {helloWorld, fusionTest, fusionValidateToken, webhook, getme}
